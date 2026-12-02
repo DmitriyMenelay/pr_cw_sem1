@@ -11,11 +11,15 @@ int menu() {
     wprintf(L"Error: Incorrect value\n");
     return 0;
   }
-  getwchar();
+  if(state != 6) getwchar();
 
   switch (state) {
   case 0:
     text_t* text = read_text();
+    if(text == NULL) {
+        wprintf(L"Error: text is NULL");
+        return 0;
+    }
     for(int i = 0; i < text->count_sentence; i++) {
         sentence_t* out = text->text[i];
         wprintf(L"%ls\n", out->str);

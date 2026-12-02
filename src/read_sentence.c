@@ -2,7 +2,7 @@
 #include <stdio.h>
 
 sentence_t *read_sentence() {
-  wchar_t ch;
+  wchar_t ch = ' ';
   size_t size = SIZE_STEP;
   wchar_t *str = (wchar_t *)malloc(size);
   if(str == NULL) {
@@ -10,16 +10,24 @@ sentence_t *read_sentence() {
       return NULL;
   }
 
-  do {
-    ch = getwchar();
-  } while (ch == ' ' || ch == '\t');
-
-
   int previous = 0;
   int current = 0;
   int is_end = 0;
   int index = 0;
 
+    while (ch == ' ' || ch == '\t' || ch == '\n') {
+        previous = current;
+        ch = getwchar();
+        current = (ch == '\n');
+        if(current == 1 && previous == 1) {
+            sentence_t *s1 = (sentence_t *)malloc(sizeof(sentence_t));
+            s1->str = '\0';
+            s1->size = 1;
+            s1->is_end = 1;
+            free(str);
+            return s1;
+        }
+    }
 
   while (ch != '.' && ch != '!' && ch != '?') {
     if ((size < sizeof(wchar_t) + 16 + sizeof(wchar_t) * (index + 1))) {

@@ -30,6 +30,11 @@ text_t *read_text() {
           }
           text = ptr;
       }
+      if(*(sent->str) == '.' || *sent->str == '?' || *sent->str == '!') {
+            free_sent(sent);
+            sent = read_sentence();
+            continue;
+      }
       text[sent_cnt] = sent;
       sent_cnt++;
       sent = read_sentence();

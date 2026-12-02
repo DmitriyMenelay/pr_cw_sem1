@@ -1,11 +1,12 @@
 #include "show_hints.h"
 #include <stdio.h>
+#include <wchar.h>
 
 void show_hints() {
-  printf("1...\n");
-  printf("2...\n");
-  printf("3...\n");
-  printf("4...\n");
-  printf("5...\n");
-  printf("6...\n");
+  wprintf(L"1...\n");
+  wprintf(L"2...\n");
+  wprintf(L"3...\n");
+  wprintf(L"4...\n");
+  wprintf(L"5...\n");
+  wprintf(L"6...\n");
 }
