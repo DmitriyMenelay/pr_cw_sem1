@@ -6,7 +6,7 @@ int print_upper_word(const wchar_t* str, int cnt, int flag)
 {
     size_t i = 0;
 
-    while(str[i] != 0) {
+    while(str[i] != L'\0') {
         int first = 0;
         int last = 0;
         while(str[i] != '\0' && !is_word(str[i])) i++;

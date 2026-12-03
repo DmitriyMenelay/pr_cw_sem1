@@ -5,6 +5,7 @@
 #include "read_text.h"
 #include "free_mem.h"
 #include "command1.h"
+#include "command2.h"
 
 int menu() {
   int state;
@@ -15,7 +16,7 @@ int menu() {
   if(state != 6) getwchar();
 
   switch (state) {
-  case 0:
+  case 0: {
     text_t* text = read_text();
     if(text == NULL) {
         wprintf(L"Error: text is NULL");
@@ -27,16 +28,33 @@ int menu() {
     }
     free_text(text);
     break;
-  case 1:
-    text_t *text1 = read_text();
-    if(text1 == NULL) {
+    }
+
+  case 1: {
+    text_t *text = read_text();
+    if(text == NULL) {
         wprintf(L"Error: text is NULL");
         return 0;
     }
-    command1(text1);
-    free_text(text1);
+    command1(text);
+    free_text(text);
     break;
-  // case 1:
+    }
+
+  case 2: {
+    text_t *text = read_text();
+    if(text == NULL) {
+        wprintf(L"Error: text is NULL");
+        return 0;
+    }
+    del_sent(text);
+    for(int i = 0; i < text->count_sentence; i++) {
+        sentence_t* out = text->text[i];
+        wprintf(L"%ls\n", out->str);
+    }
+    free_text(text);
+    break;
+    }
   // case 1:
   // case 1:
   case 6:
