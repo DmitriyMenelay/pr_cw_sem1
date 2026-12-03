@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include "read_text.h"
 #include "free_mem.h"
+#include "command1.h"
 
 int menu() {
   int state;
@@ -26,7 +27,15 @@ int menu() {
     }
     free_text(text);
     break;
-  // case 1:
+  case 1:
+    text_t *text1 = read_text();
+    if(text1 == NULL) {
+        wprintf(L"Error: text is NULL");
+        return 0;
+    }
+    command1(text1);
+    free_text(text1);
+    break;
   // case 1:
   // case 1:
   // case 1:
@@ -34,7 +43,7 @@ int menu() {
     show_hints();
     break;
   default:
-    wprintf(L"Error: Incorrect value\n");
+    wprintf(L"Error: Type a number from 0 to 6!\n");
   }
   return 0;
 }
