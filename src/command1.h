@@ -7,5 +7,5 @@ typedef struct upper_word {
     int num_sent;
 } word_t;
 
-int print_upper_word(const wchar_t* str, int cnt, int flag); 
+int print_upper_word(const wchar_t *str, int cnt, int flag);
 void command1(text_t *text);

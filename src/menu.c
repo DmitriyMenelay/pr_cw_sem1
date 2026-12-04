@@ -1,100 +1,97 @@
 #include "menu.h"
-#include "read_sentence.h"
-#include "show_hints.h"
-#include <stdio.h>
-#include "read_text.h"
-#include "free_mem.h"
 #include "command1.h"
 #include "command2.h"
 #include "command3.h"
 #include "command4.h"
+#include "free_mem.h"
+#include "read_sentence.h"
+#include "read_text.h"
+#include "show_hints.h"
+#include <stdio.h>
 
-int menu() {
-  int state;
-  if (wscanf(L"%d", &state) != 1) {
-    wprintf(L"Error: Incorrect value\n");
+static int null_check(text_t *text)
+{
+    if (text == NULL) {
+        wprintf(L"Error: text is NULL");
+        return 0;
+    }
+    return 1;
+}
+
+static void print_sentence(text_t *text)
+{
+    for (int i = 0; i < text->count_sentence; i++) {
+        sentence_t *out = text->text[i];
+        wprintf(L"%ls\n", out->str);
+    }
+}
+
+int menu()
+{
+    int state;
+    if (wscanf(L"%d", &state) != 1) {
+        wprintf(L"Error: Incorrect value\n");
+        return 0;
+    }
+    if (state != 6)
+        getwchar();
+
+    switch (state) {
+        case 0: {
+            text_t *text = read_text();
+            if (!null_check(text))
+                break;
+            print_sentence(text);
+            free_text(text);
+            break;
+        }
+
+        case 1: {
+            text_t *text = read_text();
+            if (!null_check(text))
+                break;
+            command1(text);
+            free_text(text);
+            break;
+        }
+
+        case 2: {
+            text_t *text = read_text();
+            if (!null_check(text))
+                break;
+            del_sent(text);
+            print_sentence(text);
+            free_text(text);
+            break;
+        }
+
+        case 3: {
+            text_t *text = read_text();
+            if (!null_check(text))
+                break;
+            command3(text);
+            print_sentence(text);
+            free_text(text);
+            break;
+        }
+
+        case 4: {
+            text_t *text = read_text();
+            if (!null_check(text))
+                break;
+            command4(text);
+            print_sentence(text);
+            free_text(text);
+            break;
+        }
+
+            // case 5:
+
+        case 6:
+            show_hints();
+            break;
+        default:
+            wprintf(L"Error: Type a number from 0 to 6!\n");
+    }
     return 0;
-  }
-  if(state != 6) getwchar();
-
-  switch (state) {
-  case 0: {
-    text_t* text = read_text();
-    if(text == NULL) {
-        wprintf(L"Error: text is NULL");
-        return 0;
-    }
-    for(int i = 0; i < text->count_sentence; i++) {
-        sentence_t* out = text->text[i];
-        wprintf(L"%ls\n", out->str);
-    }
-    free_text(text);
-    break;
-    }
-
-  case 1: {
-    text_t *text = read_text();
-    if(text == NULL) {
-        wprintf(L"Error: text is NULL");
-        return 0;
-    }
-    command1(text);
-    free_text(text);
-    break;
-    }
-
-  case 2: {
-    text_t *text = read_text();
-    if(text == NULL) {
-        wprintf(L"Error: text is NULL");
-        return 0;
-    }
-    del_sent(text);
-    for(int i = 0; i < text->count_sentence; i++) {
-        sentence_t* out = text->text[i];
-        wprintf(L"%ls\n", out->str);
-    }
-    free_text(text);
-    break;
-    }
-
-  case 3: {
-    text_t *text = read_text();
-    if(text == NULL) {
-        wprintf(L"Error: text is NULL");
-        return 0;
-    }
-    command3(text);
-    for(int i = 0; i < text->count_sentence; i++) {
-        sentence_t* out = text->text[i];
-        wprintf(L"%ls\n", out->str);
-    }
-    free_text(text);
-    break;
-    }
-
-  case 4: {
-    text_t *text = read_text();
-    if(text == NULL) {
-        wprintf(L"Error: text is NULL");
-        return 0;
-    }
-    command4(text);
-    for(int i = 0; i < text->count_sentence; i++) {
-        sentence_t* out = text->text[i];
-        wprintf(L"%ls\n", out->str);
-    }
-    free_text(text);
-    break;
-    }
-
-  // case 5:
-
-  case 6:
-    show_hints();
-    break;
-  default:
-    wprintf(L"Error: Type a number from 0 to 6!\n");
-  }
-  return 0;
 }
