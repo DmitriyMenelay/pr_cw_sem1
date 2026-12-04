@@ -6,6 +6,7 @@
 #include "free_mem.h"
 #include "command1.h"
 #include "command2.h"
+#include "command3.h"
 
 int menu() {
   int state;
@@ -55,8 +56,25 @@ int menu() {
     free_text(text);
     break;
     }
-  // case 1:
-  // case 1:
+
+  case 3: {
+    text_t *text = read_text();
+    if(text == NULL) {
+        wprintf(L"Error: text is NULL");
+        return 0;
+    }
+    command3(text);
+    for(int i = 0; i < text->count_sentence; i++) {
+        sentence_t* out = text->text[i];
+        wprintf(L"%ls\n", out->str);
+    }
+    free_text(text);
+    break;
+    }
+
+  // case 4:
+  // case 5:
+
   case 6:
     show_hints();
     break;
