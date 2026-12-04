@@ -1,7 +1,9 @@
 #include "check.h"
 
-wchar_t WORD_SIGN[] = L"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
-                      L"АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдеёжзийклмнопрс"
+wchar_t WORD_SIGN[] = L"ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+                      L"abcdefghijklmnopqrstuvwxyz"
+                      L"АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШ"
+                      L"ЩЪЫЬЭЮЯабвгдеёжзийклмнопрс"
                       L"туфхцчшщъыьэюя0123456789@$#№%^*_-";
 
 int is_word(wchar_t ch)
