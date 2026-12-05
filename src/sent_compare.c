@@ -37,7 +37,7 @@ text_t *remove_duplicates(text_t *text)
     return text;
 }
 
-int is_word_equal(wchar_t *word1, wchar_t *word2)
+int is_word_equal(wchar_t *str1, wchar_t *str2)
 {
     if (wcslen(str1) == wcslen(str2)) {
         for (size_t i = 0; i < wcslen(str1); i++) {
@@ -51,16 +51,13 @@ int is_word_equal(wchar_t *word1, wchar_t *word2)
 
 wchar_t **remove_duplicates_word(sentence_t* sent)
 {
-    wchar_t* str = sent->str;
-    int i = 0;
     wchar_t** list = word_list(sent);
     size_t count_words = sizeof(**list) / sizeof(sent->size);
-    for(i; i < count_words; i++) {
-        int j = 0;
-        for(j; j<count_words; j++) {
+    for(size_t i = 0; i < count_words; i++) {
+        for(size_t j = 0; j < count_words; j++) {
             if(is_word_equal(list[i], list[j])) {
                 free(list[j]);
-                wmemmove(&(list[i], &(list[j]), count_words - j- 1));
+                wmemmove((list[i]), (list[j]), count_words - j- 1);
             }
         }
     }
