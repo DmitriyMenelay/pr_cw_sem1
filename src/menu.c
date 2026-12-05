@@ -3,6 +3,7 @@
 #include "command2.h"
 #include "command3.h"
 #include "command4.h"
+#include "command5.h"
 #include "free_mem.h"
 #include "read_sentence.h"
 #include "read_text.h"
@@ -85,7 +86,16 @@ int menu()
             break;
         }
 
-            // case 5:
+        case 5: {
+            sentence_t* sent = read_sentence();
+            text_t *text = read_text();
+            if (!null_check(text))
+                break;
+            command5(sent, text);
+            free_text(text);
+            free_sent(sent);
+            break;
+        }
 
         case 6:
             show_hints();
