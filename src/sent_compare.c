@@ -36,27 +36,28 @@ text_t *remove_duplicates(text_t *text)
     return text;
 }
 
-int is_word_equal(word_t* word1, word_t* word2)
+int is_word_equal(word_t *word1, word_t *word2)
 {
     if (word1->end - word1->start == word2->end - word2->start) {
         for (size_t i = 0; i < (size_t)(word1->end - word1->start); i++) {
-            if (towlower(*(word1->start + i)) != towlower(*(word2->start + i))){
+            if (towlower(*(word1->start + i)) != towlower(*(word2->start + i))) {
                 return 0;
             }
         }
-    } else return 0;
+    } else
+        return 0;
     return 1;
 }
 
-void remove_duplicates_word(words_t* words)
+void remove_duplicates_word(words_t *words)
 {
-    for(size_t i = 0; i < words->count; i++) {
-        for(size_t j = i + 1; j < words->count; j++) {
-            if(is_word_equal(&(words->word[i]), &(words->word[j]))) {
+    for (size_t i = 0; i < words->count; i++) {
+        for (size_t j = i + 1; j < words->count; j++) {
+            if (is_word_equal(&(words->word[i]), &(words->word[j]))) {
                 memmove(&(words->word[j]), &(words->word[j + 1]), sizeof(word_t) * (words->count - j - 1));
                 (words->count)--;
                 j--;
             }
         }
-    }            
+    }
 }

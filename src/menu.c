@@ -19,6 +19,33 @@ static int null_check(text_t *text)
     return 1;
 }
 
+static sentence_t *read_check()
+{
+    size_t size = sizeof(wchar_t) * SIZE_STEP;
+    wchar_t *word = malloc(size);
+    size_t i = 0;
+    wchar_t ch = getwchar();
+    while (ch != L'\n') {
+        if ((size < 16 + sizeof(wchar_t) * (i + 2))) {
+            size += SIZE_STEP * sizeof(wchar_t);
+            wchar_t *ptr = realloc(word, size);
+            if (!ptr) {
+                wprintf(L"Error: realloc can't find free memory\n");
+                free(word);
+            }
+            word = ptr;
+        }
+
+        word[i] = ch;
+        i++;
+        ch = getwchar();
+    }
+    word[i] = L'\0';
+    sentence_t *sent = malloc(sizeof(sentence_t));
+    sent->str = word;
+    return sent;
+}
+
 static void print_sentence(text_t *text)
 {
     for (int i = 0; i < text->count_sentence; i++) {
@@ -27,16 +54,8 @@ static void print_sentence(text_t *text)
     }
 }
 
-int menu()
+static void run_process(int state)
 {
-    int state;
-    if (wscanf(L"%d", &state) != 1) {
-        wprintf(L"Error: Incorrect value\n");
-        return 0;
-    }
-    if (state != 6)
-        getwchar();
-
     switch (state) {
         case 0: {
             text_t *text = read_text();
@@ -87,29 +106,7 @@ int menu()
         }
 
         case 5: {
-            size_t size = sizeof(wchar_t) * SIZE_STEP;
-            wchar_t* word = malloc(size);
-            size_t i = 0;
-            wchar_t ch = getwchar();
-            while(ch != L'\n') {
-                if ((size <  16 + sizeof(wchar_t) * (i + 2))) {
-                    size += SIZE_STEP * sizeof(wchar_t);
-                    wchar_t *ptr = realloc(word, size);
-                    if (!ptr) {
-                        wprintf(L"Error: realloc can't find free memory\n");
-                        free(word);
-                    }
-                    word = ptr;
-                }
-
-                word[i] = ch;
-                i++;
-                ch = getwchar();
-            }
-            word[i] = L'\0';
-
-            sentence_t* sent = malloc(sizeof(sentence_t));
-            sent->str = word;
+            sentence_t *sent = read_check();
             text_t *text = read_text();
             if (!null_check(text))
                 break;
@@ -125,5 +122,17 @@ int menu()
         default:
             wprintf(L"Error: Type a number from 0 to 6!\n");
     }
+}
+
+int menu()
+{
+    int state;
+    if (wscanf(L"%d", &state) != 1) {
+        wprintf(L"Error: Incorrect value\n");
+        return 0;
+    }
+    if (state != 6)
+        getwchar();
+    run_process(state);
     return 0;
 }
