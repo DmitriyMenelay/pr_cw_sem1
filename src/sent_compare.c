@@ -39,7 +39,7 @@ text_t *remove_duplicates(text_t *text)
 int is_word_equal(word_t* word1, word_t* word2)
 {
     if (word1->end - word1->start == word2->end - word2->start) {
-        for (size_t i = 0; i < word1->end - word1->start; i++) {
+        for (size_t i = 0; i < (size_t)(word1->end - word1->start); i++) {
             if (towlower(*(word1->start + i)) != towlower(*(word2->start + i))){
                 return 0;
             }

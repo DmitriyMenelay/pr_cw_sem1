@@ -29,6 +29,7 @@ words_t* word_list(wchar_t* str)
         while(!is_word(str[index]) && str[index] != L'\0') {
             index++;
         }
+        if(str[index] == L'\0') break;
         list[count].start = &(str[index]);
         
         // pointer to end of word
@@ -44,7 +45,7 @@ words_t* word_list(wchar_t* str)
 
     words_t* w = (words_t*)malloc(sizeof(words_t));
     if(w == NULL) {
-        wprintf(L"Error: can't find memory to make words_t");
+        wprintf(L"Error: can't find memory to make words_t\n");
         free(list);
         return NULL;
     }
@@ -56,39 +57,62 @@ words_t* word_list(wchar_t* str)
 
 void command5(sentence_t* sent, text_t* text)
 {
-    wprintf(L"locale ok: %d\n", towlower(L'К') == L'к');
     words_t* check_list = word_list(sent->str);
     if(check_list == NULL) {
+        wprintf(L"Error: can't find free memory\n");
+        return;
+    }
+    
+    if(check_list->count == 0) {
         wprintf(L"Error: empty query\n");
+        free(check_list->word);
+        free(check_list);
         return;
     }
 
     remove_duplicates_word(check_list);
      
-    for(size_t i = 0; i < check_list->count; i++) {   
-        for(size_t j = 0; (int)j < text->count_sentence; j++) {   
-            words_t* words_list = word_list((text->text[j])->str);
-            for(size_t k = 0; k < words_list->count; k++) {
+    for(size_t j = 0; (int)j < text->count_sentence; j++) { //index of sent in text  
+        words_t* words_list = word_list((text->text[j])->str);
+        if(words_list == NULL) {
+            wprintf(L"Error: command5 break\n");
+            free((check_list->word));
+            free(check_list);
+            return;
+        }    
+        for(size_t k = 0; k < words_list->count; k++) { //word in sentence
+            for(size_t i = 0; i < check_list->count; i++) { //words in check list
                 if(is_word_equal(&check_list->word[i], &words_list->word[k])) {
 
-                    wprintf(L"Sentence: %zu; word: %zu; target: %.*ls\n",
-                            j, k,(int)((check_list->word[i]).end - (check_list->word[i]).start),
-                            check_list->word[i]);
+                    wprintf(L"Sentence: %zu; word: %zu; target:",
+                            j + 1, k + 1);
+                    if((int)((check_list->word[i]).end - (check_list->word[i]).start) != 0){
+                        putwchar(L' ');
+                        for(int l = 0; l < (int)((check_list->word[i]).end - (check_list->word[i]).start); l++) {
+                            putwchar(towlower(check_list->word[i].start[l]));
+                        }
+                    }
+                    putwchar(L'\n');
+
+                    wprintf(L"Before:");
                     if(k > 0) 
-                    wprintf(L"Before: %.*ls\n",
+                    wprintf(L" %.*ls",
                             (int)((words_list->word[k - 1]).end - (words_list->word[0]).start),
                             ((words_list->word[0]).start)); 
 
+                    wprintf(L"\nAfter:");
                     if(k + 1 < words_list->count)
-                    wprintf(L"After: %.*ls\n",
-                            (int)((words_list->word[words_list->count - 1]).end - (words_list->word[i+1]).start),
-                            ((words_list->word[i+1]).start));
+                    wprintf(L" %.*ls",
+                            (int)((words_list->word[words_list->count - 1]).end - (words_list->word[k+1]).start),
+                            ((words_list->word[k+1]).start));
+
+                    putwchar(L'\n');
 
                 }
             }
-            free((words_list->word));
-            free(words_list);
         }
+    free((words_list->word));
+    free(words_list);
     }
     free((check_list->word));
     free(check_list);
