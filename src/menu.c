@@ -87,7 +87,29 @@ int menu()
         }
 
         case 5: {
-            sentence_t* sent = read_sentence();
+            size_t size = sizeof(wchar_t) * SIZE_STEP;
+            wchar_t* word = malloc(size);
+            size_t i = 0;
+            wchar_t ch = getwchar();
+            while(ch != L'\n') {
+                if ((size <  16 + sizeof(wchar_t) * (i + 2))) {
+                    size += SIZE_STEP * sizeof(wchar_t);
+                    wchar_t *ptr = realloc(word, size);
+                    if (!ptr) {
+                        wprintf(L"Error: realloc can't find free memory\n");
+                        free(word);
+                    }
+                    word = ptr;
+                }
+
+                word[i] = ch;
+                i++;
+                ch = getwchar();
+            }
+            word[i] = L'\0';
+
+            sentence_t* sent = malloc(sizeof(sentence_t));
+            sent->str = word;
             text_t *text = read_text();
             if (!null_check(text))
                 break;

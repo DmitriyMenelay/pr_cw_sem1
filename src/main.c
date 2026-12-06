@@ -6,7 +6,7 @@
 int main()
 {
     setlocale(LC_CTYPE, "");
-    wprintf(L"Course work for option 4.26, created by Dmitriy Makovoz.\n");
+    wprintf(L"Course work for option 5.26, created by Dmitriy Makovoz.\n");
     menu();
     return 0;
 }
