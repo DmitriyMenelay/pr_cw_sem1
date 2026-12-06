@@ -4,7 +4,6 @@
 #include "read_text.h"
 #include <string.h>
 #include <wctype.h>
-#include "command5.h"
 
 int is_sent_equal(sentence_t *sent1, sentence_t *sent2)
 {
@@ -37,29 +36,27 @@ text_t *remove_duplicates(text_t *text)
     return text;
 }
 
-int is_word_equal(wchar_t *str1, wchar_t *str2)
+int is_word_equal(word_t* word1, word_t* word2)
 {
-    if (wcslen(str1) == wcslen(str2)) {
-        for (size_t i = 0; i < wcslen(str1); i++) {
-            if ((towlower(str1[i]) != towlower(str2[i])))
+    if (word1->end - word1->start == word2->end - word2->start) {
+        for (size_t i = 0; i < word1->end - word1->start; i++) {
+            if (towlower(*(word1->start + i)) != towlower(*(word2->start + i))){
                 return 0;
+            }
         }
-    } else
-        return 0;
+    } else return 0;
     return 1;
 }
 
-wchar_t **remove_duplicates_word(sentence_t* sent)
+void remove_duplicates_word(words_t* words)
 {
-    wchar_t** list = word_list(sent);
-    size_t count_words = sizeof(**list) / sizeof(sent->size);
-    for(size_t i = 0; i < count_words; i++) {
-        for(size_t j = 0; j < count_words; j++) {
-            if(is_word_equal(list[i], list[j])) {
-                free(list[j]);
-                wmemmove((list[i]), (list[j]), count_words - j- 1);
+    for(size_t i = 0; i < words->count; i++) {
+        for(size_t j = i + 1; j < words->count; j++) {
+            if(is_word_equal(&(words->word[i]), &(words->word[j]))) {
+                memmove(&(words->word[j]), &(words->word[j + 1]), sizeof(word_t) * (words->count - j - 1));
+                (words->count)--;
+                j--;
             }
         }
-    }
-    return list;            
+    }            
 }

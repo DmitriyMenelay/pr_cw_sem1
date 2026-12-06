@@ -5,7 +5,7 @@
 typedef struct text {
     sentence_t **text;
     int count_sentence;
-    int size; // размер выделенной памяти под текст
+    int size; // size of allocated memory for text
 } text_t;
 
 text_t *read_text();
