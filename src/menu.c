@@ -4,7 +4,10 @@
 #include "command3.h"
 #include "command4.h"
 #include "command5.h"
+<<<<<<< HEAD
 #include "command9.h"
+=======
+>>>>>>> a71df70ca667e8a02f8383de6dc7ab9d6e546625
 #include "free_mem.h"
 #include "read_sentence.h"
 #include "read_text.h"
@@ -117,6 +120,7 @@ static void run_process(int state)
             break;
         }
 
+<<<<<<< HEAD
         case 6: {
             show_hints();
             break;
@@ -132,6 +136,11 @@ static void run_process(int state)
             break;
         }
 
+=======
+        case 6:
+            show_hints();
+            break;
+>>>>>>> a71df70ca667e8a02f8383de6dc7ab9d6e546625
         default:
             wprintf(L"Error: Type a number from 0 to 6!\n");
     }
